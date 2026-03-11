@@ -6,22 +6,38 @@ const bookform = document.querySelector("#book-form")
 const close = document.querySelector(".close");
 const submit = document.querySelector(".submit");
 
-const myLibrary = [];
-
-function Book(title, author, pages, isread) {
-    this.id = crypto.randomUUID();
+class Book{
+  constructor(title, author, pages, isread){
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.isread = isread;
+    this.id = crypto.randomUUID();
+  }
+}
   
-}
+  class Library{
+    constructor(){
+    this.myLibrary = [];
+    }
 
-function addBookToLibrary(title, author, pages, isread) {
- let user = new Book(title, author, pages, isread);
- myLibrary.push(user);
-  return user;   
+
+  addBookToLibrary(title, author, pages, isread){
+    let user = new Book(title, author, pages, isread);
+    this.myLibrary.push(user);
+    return user;
+  }
+
+  removebook(bookId) {
+const index = this.myLibrary.findIndex(book => book.id === bookId);
+if(index > -1){
+  this.myLibrary.splice(index, 1);
+  displaybooks();
 }
+}
+  }
+
+  const lib = new Library();
 
 bookform.addEventListener("submit", (event) => {
 
@@ -47,7 +63,7 @@ bookform.addEventListener("submit", (event) => {
   const pages = document.querySelector("#pages").value.trim();
   const isread = document.querySelector("#read").checked;
 
-  addBookToLibrary(title, author, pages, isread);
+  lib.addBookToLibrary(title, author, pages, isread);
 
   displaybooks();
 
@@ -62,7 +78,7 @@ function displaybooks() {
 
 bookcontainer.innerHTML = "";
 
-myLibrary.forEach((book) => {
+lib.myLibrary.forEach((book) => {
   const card = document.createElement('div');
   const title =  document.createElement("p");
   const author = document.createElement("p");
@@ -79,7 +95,7 @@ myLibrary.forEach((book) => {
     removebtn.dataset.bookId = book.id;
 
     removebtn.addEventListener("click", () => {
-    removebook(book.id);
+    lib.removebook(book.id);
 });
 
 
@@ -127,14 +143,6 @@ myLibrary.forEach((book) => {
     card.appendChild(btncontainer);
 
 })
-}
-
-function removebook(bookId) {
-const index = myLibrary.findIndex(book => book.id === bookId);
-if(index > -1){
-  myLibrary.splice(index, 1);
-  displaybooks();
-}
 }
 
 newBook.textContent = "New Book";
