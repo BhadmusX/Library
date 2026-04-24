@@ -4,6 +4,9 @@ const container =  document.querySelector(".header-container");
 const dialog = document.querySelector("dialog")
 const bookform = document.querySelector("#book-form")
 const close = document.querySelector(".close");
+  const titleInput = document.querySelector("#title");
+  const authorInput = document.querySelector("#author");
+  const pagesinput = document.querySelector("#pages");
 const submit = document.querySelector(".submit");
 
 class Book{
@@ -39,24 +42,61 @@ if(index > -1){
 
   const lib = new Library();
 
-bookform.addEventListener("submit", (event) => {
+  function handletitleinput(){
 
-  const titleInput = document.querySelector("#title");
-  const authorInput = document.querySelector("#author");
 
-  if (titleInput.value.trim() === "") {
+       if (!titleInput.value.trim()) {
     titleInput.setCustomValidity("Please enter the name of the book!");
+    titleInput.reportValidity();
   } else {
     titleInput.setCustomValidity("");
-  }
+  };
+  };
 
-  if (!bookform.checkValidity()) {
-    bookform.reportValidity(); 
-    event.preventDefault();
+function handleauthorinput(){
+
+  if(!authorInput.value.trim()){
+    authorInput.setCustomValidity("please enter an authors name");
+    authorInput.reportValidity();
+  }else{
+    authorInput.setCustomValidity("");
+  }
+};
+
+function handlepageinput(){
+  if(!pagesinput.value.trim()){
+    pagesinput.setCustomValidity("please enter the amount of pages");
+    pagesinput.reportValidity();
+  } else {
+    pagesinput.setCustomValidity("");
+  }
+}
+
+authorInput.addEventListener("input", handleauthorinput);
+titleInput.addEventListener("input", handletitleinput);
+pagesinput.addEventListener("input", handlepageinput);
+
+bookform.addEventListener("submit", (event) => {
+
+  event.preventDefault();
+  handletitleinput();
+  handleauthorinput();
+  handlepageinput();
+
+   if (!titleInput.checkValidity()) {
+    titleInput.reportValidity();
     return;
   }
 
-  event.preventDefault();
+  if(!authorInput.checkValidity()){
+    authorInput.reportValidity();
+    return;
+  }
+
+  if(!pagesinput.checkValidity()){
+    pagesinput.reportValidity();
+    return;
+  }
 
   const title = document.querySelector("#title").value.trim();
   const author =  document.querySelector("#author").value.trim();
